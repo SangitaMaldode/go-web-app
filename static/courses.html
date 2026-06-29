@@ -1,92 +1,430 @@
-<DocType html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Learning Hub — Courses</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-<html>
-    <head>
-        <title>Learn DevOps from Basics</title>
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
-            }
+        :root {
+            --bg:   #06080f;
+            --card: #0d1117;
+            --border: rgba(255,255,255,0.08);
+            --txt:  #f0f6ff;
+            --txt2: #8b9ab3;
+            --txt3: #4a5568;
+            --nav-h: 66px;
+        }
 
-            header {
-                background-color: #333;
-                color: #fff;
-                padding: 10px 0;
-                text-align: center;
-            }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg); color: var(--txt); min-height: 100vh; overflow-x: hidden;
+        }
 
-            nav ul {
-                list-style-type: none;
-                padding: 0;
-            }
+        /* ─── NAV ─── */
+        header {
+            position: fixed; top: 0; width: 100%; height: var(--nav-h);
+            z-index: 300; background: rgba(6,8,15,0.8);
+            backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+        }
+        nav {
+            max-width: 1200px; margin: 0 auto; height: 100%;
+            padding: 0 28px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 11px;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; box-shadow: 0 0 20px rgba(124,58,237,0.5);
+        }
+        .brand-name { font-size: 1.1rem; font-weight: 800; color: #fff; }
+        .brand-name em { font-style: normal; color: #06b6d4; }
+        nav ul { list-style: none; display: flex; gap: 2px; }
+        nav ul li a {
+            color: var(--txt2); text-decoration: none;
+            padding: 8px 15px; border-radius: 8px;
+            font-size: 0.875rem; font-weight: 500; transition: all 0.2s;
+        }
+        nav ul li a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+        nav ul li a.active { color: #06b6d4; background: rgba(6,182,212,0.1); }
 
-            nav ul li {
-                display: inline;
-                margin-right: 10px;
-            }
+        /* ─── PAGE HEADER ─── */
+        .page-header {
+            padding: calc(var(--nav-h) + 56px) 24px 56px;
+            text-align: center; position: relative; overflow: hidden;
+        }
 
-            nav ul li a {
-                color: #fff;
-                text-decoration: none;
-            }
+        .ph-orb1 {
+            position: absolute; width: 600px; height: 400px;
+            top: -100px; left: 50%; transform: translateX(-50%);
+            background: radial-gradient(ellipse, rgba(124,58,237,0.25) 0%, transparent 70%);
+            filter: blur(60px); pointer-events: none;
+        }
 
-            main {
-                padding: 20px;
-            }
+        .ph-orb2 {
+            position: absolute; width: 400px; height: 300px;
+            top: 0; right: -50px;
+            background: radial-gradient(ellipse, rgba(6,182,212,0.15) 0%, transparent 70%);
+            filter: blur(50px); pointer-events: none;
+        }
 
-            section {
-                margin-bottom: 20px;
-            }
+        .ph-content { position: relative; z-index: 2; }
 
-            footer {
-                background-color: #333;
-                color: #fff;
-                text-align: center;
-                padding: 10px 0;
-                position: fixed;
-                bottom: 0;
-                width: 100%;
-            }
-        </style>
-    </head>
-    <body>
-        <header>
-            <nav>
-                <ul>
-                    <li><a href="home">Home</a></li>
-                    <li><a href="about">About</a></li>
-                    <li><a href="contact">Contact</a></li>
-                    <li><a href="courses">Courses</a></li>
-                </ul>
-            </nav>
-        </header>
+        .ph-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.3);
+            color: #c4b5fd; padding: 6px 18px; border-radius: 100px;
+            font-size: 0.78rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px;
+        }
 
-        <main>
-            <section>
-                <h1>Learn DevOps from Basics</h1>
-                <p>DevOps is a set of practices that combines software development (Dev) and IT operations (Ops)</p>
-                <p>It aims to shorten the systems development life cycle and provide continuous delivery with high software quality. DevOps is complementary with Agile software development; several DevOps aspects came from Agile methodology</p>    
+        .page-header h1 {
+            font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+            font-weight: 900; letter-spacing: -0.04em; margin-bottom: 14px;
+        }
 
-                <h2>Main Tutorials</h2>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa">DevOps Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze">AWS Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR">Azure Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf">Terraform Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKwTyYNJCUwGPvql0TrsPgv">Python Zero to Hero</a></p>
+        .grad1 {
+            background: linear-gradient(90deg, #818cf8, #06b6d4, #34d399);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; background-size: 200%;
+            animation: shimmer 4s ease infinite;
+        }
 
-                <h2>Additional Tutorials</h2>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKv4MFW35XRskZbQbrt6ep-">Networking Fundamentals</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLxd5nmtmORCmhD5jkrNbuE">Ansible Zero to Hero</a></p>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKu7OZpgj1-MzJFqZ8RBp6f">GitOps Zero to Hero</a></p>
+        @keyframes shimmer {
+            0%  { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100%{ background-position: 0% 50%; }
+        }
 
-                <h2>Troubleshooting Tutorials</h2>
-                <p><a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIrFBI1farpLS_OSUBXJMLX">Troubleshooting Kubernetes</a></p>
-            </section>
-        </main>
+        .page-header p { color: var(--txt2); font-size: 1rem; max-width: 560px; margin: 0 auto; line-height: 1.75; }
 
-        <footer>
-            <p>&copy; Abhishek.Veeramalla</p>
-        </footer>
-    </body>
+        /* ─── COURSE GRID ─── */
+        .courses-wrap { max-width: 1200px; margin: 0 auto; padding: 60px 24px 88px; }
+
+        /* category header */
+        .cat-head {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+        }
+
+        .cat-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; flex-shrink: 0;
+        }
+
+        .ci-main   { background: linear-gradient(135deg,rgba(99,102,241,.25),rgba(139,92,246,.25)); box-shadow: 0 0 20px rgba(99,102,241,.3); }
+        .ci-extra  { background: linear-gradient(135deg,rgba(16,185,129,.25),rgba(6,182,212,.25));  box-shadow: 0 0 20px rgba(16,185,129,.3); }
+        .ci-debug  { background: linear-gradient(135deg,rgba(245,158,11,.25),rgba(239,68,68,.25));  box-shadow: 0 0 20px rgba(245,158,11,.3); }
+
+        .cat-title h2 { font-size: 1.3rem; font-weight: 800; }
+        .cat-title p  { color: var(--txt3); font-size: 0.8rem; margin-top: 3px; }
+
+        .cat-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); margin-left: 10px; }
+
+        .cat-section { margin-bottom: 64px; }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        /* ─── COURSE CARD ─── */
+        .cc {
+            border-radius: 18px; overflow: hidden;
+            text-decoration: none; display: flex; flex-direction: column;
+            transition: all 0.3s cubic-bezier(.4,0,.2,1);
+            position: relative;
+        }
+
+        .cc:hover { transform: translateY(-10px) scale(1.02); }
+
+        /* brand colour band */
+        .cc-top {
+            padding: 30px 22px 22px;
+            display: flex; flex-direction: column;
+            align-items: flex-start; gap: 14px;
+            position: relative; overflow: hidden; min-height: 160px;
+        }
+
+        /* decorative circles inside top band */
+        .cc-top::before {
+            content: '';
+            position: absolute; bottom: -30px; right: -30px;
+            width: 120px; height: 120px; border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .cc-top::after {
+            content: '';
+            position: absolute; top: -40px; right: 20px;
+            width: 80px; height: 80px; border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .cc-logo {
+            font-size: 3rem; line-height: 1;
+            filter: drop-shadow(0 0 16px rgba(255,255,255,0.4));
+            position: relative; z-index: 1;
+        }
+
+        .cc-tag {
+            display: inline-block; background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px); color: #fff;
+            font-size: 0.68rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.1em;
+            padding: 3px 10px; border-radius: 100px;
+            position: relative; z-index: 1;
+        }
+
+        /* brand gradients */
+        .g-devops { background: linear-gradient(145deg, #4338ca, #7c3aed, #9333ea); box-shadow: 0 8px 32px rgba(99,38,237,.4); }
+        .g-aws    { background: linear-gradient(145deg, #92400e, #b45309, #d97706); box-shadow: 0 8px 32px rgba(180,83,9,.4); }
+        .g-azure  { background: linear-gradient(145deg, #1e3a8a, #1d4ed8, #2563eb); box-shadow: 0 8px 32px rgba(29,78,216,.4); }
+        .g-tf     { background: linear-gradient(145deg, #4c1d95, #6d28d9, #7c3aed); box-shadow: 0 8px 32px rgba(109,40,217,.4); }
+        .g-python { background: linear-gradient(145deg, #1e3a5f, #1e40af, #1d4ed8); box-shadow: 0 8px 32px rgba(30,64,175,.4); }
+        .g-net    { background: linear-gradient(145deg, #0c4a6e, #0369a1, #0284c7); box-shadow: 0 8px 32px rgba(3,105,161,.4); }
+        .g-ansible{ background: linear-gradient(145deg, #7f1d1d, #991b1b, #dc2626); box-shadow: 0 8px 32px rgba(153,27,27,.4); }
+        .g-gitops { background: linear-gradient(145deg, #7c2d12, #c2410c, #ea580c); box-shadow: 0 8px 32px rgba(194,65,12,.4); }
+        .g-k8s    { background: linear-gradient(145deg, #172554, #1e3a8a, #1d4ed8); box-shadow: 0 8px 32px rgba(29,78,216,.4); }
+
+        /* card body */
+        .cc-body {
+            flex: 1; background: #0f1623;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-top: none;
+            border-radius: 0 0 18px 18px;
+            padding: 18px 20px 22px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+
+        .cc-title { font-size: 0.97rem; font-weight: 800; color: #f0f6ff; line-height: 1.3; }
+
+        .cc-desc { font-size: 0.8rem; color: var(--txt2); line-height: 1.65; flex: 1; }
+
+        .cc-cta {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 8px; align-self: flex-start;
+            font-size: 0.8rem; font-weight: 800; color: #fff;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            padding: 7px 14px; border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .cc:hover .cc-cta { background: rgba(255,255,255,0.15); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #030508; border-top: 1px solid var(--border);
+            text-align: center; padding: 24px;
+            color: var(--txt3); font-size: 0.875rem;
+        }
+        footer a { color: #06b6d4; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* scroll fade */
+        .fu { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+        .fu.vis { opacity: 1; transform: translateY(0); }
+        .fu.d1 { transition-delay:.08s; } .fu.d2 { transition-delay:.16s; }
+        .fu.d3 { transition-delay:.24s; } .fu.d4 { transition-delay:.32s; }
+        .fu.d5 { transition-delay:.40s; }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="home" class="brand">
+            <div class="brand-logo">⚡</div>
+            <span class="brand-name">DevOps<em>Hub</em></span>
+        </a>
+        <ul>
+            <li><a href="home">Home</a></li>
+            <li><a href="courses" class="active">Courses</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="page-header">
+        <div class="ph-orb1"></div>
+        <div class="ph-orb2"></div>
+        <div class="ph-content">
+            <div class="ph-badge">🎓 Free YouTube Playlists</div>
+            <h1>All <span class="grad1">Courses</span></h1>
+            <p>DevOps combines software development and IT operations. Start from zero and become a hero with these completely free course playlists.</p>
+        </div>
+    </div>
+
+    <div class="courses-wrap">
+
+        <!-- MAIN TUTORIALS -->
+        <div class="cat-section">
+            <div class="cat-head fu">
+                <div class="cat-icon ci-main">🚀</div>
+                <div class="cat-title">
+                    <h2>Main Tutorials</h2>
+                    <p>Core DevOps and cloud platform Zero to Hero series</p>
+                </div>
+                <div class="cat-line"></div>
+            </div>
+
+            <div class="course-grid">
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIKMhk8WhzN1pYoJ1YU8Csa" target="_blank" rel="noopener" class="cc fu d1">
+                    <div class="cc-top g-devops">
+                        <div class="cc-logo">⚙️</div>
+                        <span class="cc-tag">Core DevOps</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">DevOps Zero to Hero</div>
+                        <div class="cc-desc">Master the complete DevOps lifecycle — CI/CD, containers, orchestration, monitoring, and engineering culture.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze" target="_blank" rel="noopener" class="cc fu d2">
+                    <div class="cc-top g-aws">
+                        <div class="cc-logo">☁️</div>
+                        <span class="cc-tag">AWS Cloud</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">AWS Zero to Hero</div>
+                        <div class="cc-desc">Learn Amazon Web Services — EC2, S3, IAM, EKS, Lambda, VPC, and real-world DevOps on AWS.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR" target="_blank" rel="noopener" class="cc fu d3">
+                    <div class="cc-top g-azure">
+                        <div class="cc-logo">🔷</div>
+                        <span class="cc-tag">Azure Cloud</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">Azure Zero to Hero</div>
+                        <div class="cc-desc">Deep-dive into Microsoft Azure — AKS, Azure DevOps pipelines, storage, networking, and enterprise cloud.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvI0O4PeKVV1-yJoX2AqIWuf" target="_blank" rel="noopener" class="cc fu d4">
+                    <div class="cc-top g-tf">
+                        <div class="cc-logo">🏗️</div>
+                        <span class="cc-tag">IaC · Terraform</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">Terraform Zero to Hero</div>
+                        <div class="cc-desc">Provision cloud infrastructure as code — HCL, modules, state management, and multi-cloud deployments.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKwTyYNJCUwGPvql0TrsPgv" target="_blank" rel="noopener" class="cc fu d5">
+                    <div class="cc-top g-python">
+                        <div class="cc-logo">🐍</div>
+                        <span class="cc-tag">Scripting</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">Python Zero to Hero</div>
+                        <div class="cc-desc">Learn Python for automation, scripting, and DevOps tooling — from basic syntax to real-world scripts.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL -->
+        <div class="cat-section">
+            <div class="cat-head fu">
+                <div class="cat-icon ci-extra">📚</div>
+                <div class="cat-title">
+                    <h2>Additional Tutorials</h2>
+                    <p>Expand your knowledge with supplementary DevOps skills</p>
+                </div>
+                <div class="cat-line"></div>
+            </div>
+
+            <div class="course-grid">
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKv4MFW35XRskZbQbrt6ep-" target="_blank" rel="noopener" class="cc fu d1">
+                    <div class="cc-top g-net">
+                        <div class="cc-logo">🌐</div>
+                        <span class="cc-tag">Networking</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">Networking Fundamentals</div>
+                        <div class="cc-desc">TCP/IP, DNS, load balancers, firewalls — the network foundations every DevOps engineer must know.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvLxd5nmtmORCmhD5jkrNbuE" target="_blank" rel="noopener" class="cc fu d2">
+                    <div class="cc-top g-ansible">
+                        <div class="cc-logo">🤖</div>
+                        <span class="cc-tag">Automation</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">Ansible Zero to Hero</div>
+                        <div class="cc-desc">Automate server configuration, deployments, and orchestration with Ansible playbooks and roles.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvKu7OZpgj1-MzJFqZ8RBp6f" target="_blank" rel="noopener" class="cc fu d3">
+                    <div class="cc-top g-gitops">
+                        <div class="cc-logo">🔄</div>
+                        <span class="cc-tag">GitOps · Argo CD</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">GitOps Zero to Hero</div>
+                        <div class="cc-desc">Implement GitOps with Argo CD — declarative deployments, sync policies, and progressive delivery.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- TROUBLESHOOTING -->
+        <div class="cat-section">
+            <div class="cat-head fu">
+                <div class="cat-icon ci-debug">🔧</div>
+                <div class="cat-title">
+                    <h2>Troubleshooting</h2>
+                    <p>Debug and resolve real-world production issues</p>
+                </div>
+                <div class="cat-line"></div>
+            </div>
+
+            <div class="course-grid" style="max-width:260px;">
+                <a href="https://www.youtube.com/playlist?list=PLdpzxOOAlwvIrFBI1farpLS_OSUBXJMLX" target="_blank" rel="noopener" class="cc fu d1">
+                    <div class="cc-top g-k8s">
+                        <div class="cc-logo">⎈</div>
+                        <span class="cc-tag">Kubernetes Debug</span>
+                    </div>
+                    <div class="cc-body">
+                        <div class="cc-title">Troubleshooting Kubernetes</div>
+                        <div class="cc-desc">Fix CrashLoopBackOff, OOMKilled, network policies, RBAC, and pod scheduling failures in production.</div>
+                        <span class="cc-cta">▶ Watch Free</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2024 <a href="about">Abhishek Veeramalla</a> &mdash; DevOps Learning Hub &mdash; All content is free forever.</p>
+</footer>
+
+<script>
+    const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('vis'); io.unobserve(x.target); }}),{threshold:.08});
+    document.querySelectorAll('.fu').forEach(el => io.observe(el));
+</script>
+
+</body>
 </html>

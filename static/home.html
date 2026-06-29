@@ -2,90 +2,545 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>DevOps Learning Hub</title>
     <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:   #06080f;
+            --card: #0d1117;
+            --border: rgba(255,255,255,0.08);
+            --txt:  #f0f6ff;
+            --txt2: #8b9ab3;
+            --txt3: #4a5568;
+            --nav-h: 66px;
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--txt);
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
+        /* ─── NAVBAR ─── */
         header {
-            background-color: #333;
-            color: #fff;
-            padding: 10px 0;
-            text-align: center;
+            position: fixed; top: 0; width: 100%;
+            height: var(--nav-h); z-index: 300;
+            background: rgba(6,8,15,0.75);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
         }
 
-        nav ul {
-            list-style-type: none;
-            padding: 0;
+        nav {
+            max-width: 1200px; margin: 0 auto;
+            height: 100%; padding: 0 28px;
+            display: flex; align-items: center; justify-content: space-between;
         }
 
-        nav ul li {
-            display: inline;
-            margin-right: 10px;
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 11px;
+            background: linear-gradient(135deg, #7c3aed, #06b6d4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(124,58,237,0.5);
         }
+
+        .brand-name { font-size: 1.1rem; font-weight: 800; color: #fff; }
+        .brand-name em { font-style: normal; color: #06b6d4; }
+
+        nav ul { list-style: none; display: flex; gap: 2px; }
 
         nav ul li a {
-            color: #fff;
-            text-decoration: none;
+            color: var(--txt2); text-decoration: none;
+            padding: 8px 15px; border-radius: 8px;
+            font-size: 0.875rem; font-weight: 500; transition: all 0.2s;
         }
 
-        main {
-            padding: 20px;
-        }
+        nav ul li a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+        nav ul li a.active { color: #06b6d4; background: rgba(6,182,212,0.1); }
 
-        section {
-            margin-bottom: 20px;
-        }
-
-        footer {
-            background-color: #333;
-            color: #fff;
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
             text-align: center;
-            padding: 10px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            padding: calc(var(--nav-h) + 50px) 24px 60px;
+            position: relative; overflow: hidden;
         }
-    </style>    
+
+        /* colorful background orbs */
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); pointer-events: none; will-change: transform;
+        }
+
+        .orb-1 {
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(124,58,237,0.35) 0%, transparent 65%);
+            top: -180px; left: -150px;
+            animation: drift1 12s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(6,182,212,0.28) 0%, transparent 65%);
+            top: 100px; right: -120px;
+            animation: drift2 14s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(236,72,153,0.2) 0%, transparent 65%);
+            bottom: -100px; left: 30%;
+            animation: drift3 10s ease-in-out infinite;
+        }
+
+        .orb-4 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 65%);
+            bottom: 50px; right: 10%;
+            animation: drift1 16s ease-in-out infinite reverse;
+        }
+
+        @keyframes drift1 {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33%     { transform: translate(40px,-30px) scale(1.05); }
+            66%     { transform: translate(-20px,20px) scale(0.96); }
+        }
+        @keyframes drift2 {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%     { transform: translate(-50px,30px) scale(1.08); }
+        }
+        @keyframes drift3 {
+            0%,100% { transform: translate(0,0); }
+            50%     { transform: translate(30px,-40px); }
+        }
+
+        /* dot grid overlay */
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+        }
+
+        /* floating pills */
+        .pill {
+            position: absolute; white-space: nowrap;
+            display: flex; align-items: center; gap: 7px;
+            padding: 7px 15px; border-radius: 100px;
+            font-size: 0.78rem; font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            pointer-events: none; z-index: 1;
+        }
+
+        .pill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+        .p1 { top: 22%; left: 6%;  background: rgba(36,150,237,0.15); color: #93c5fd; animation: bob 5s ease-in-out infinite; }
+        .p2 { top: 17%; right: 8%; background: rgba(50,108,229,0.15); color: #a5b4fc; animation: bob 6s ease-in-out infinite 0.7s; }
+        .p3 { top: 52%; left: 3%;  background: rgba(255,153,0,0.15);  color: #fcd34d; animation: bob 4.5s ease-in-out infinite 1.2s; }
+        .p4 { top: 60%; right: 4%; background: rgba(123,66,188,0.15); color: #c4b5fd; animation: bob 5.5s ease-in-out infinite 0.4s; }
+        .p5 { bottom: 30%; left: 8%; background: rgba(59,119,171,0.15); color: #93c5fd; animation: bob 6.5s ease-in-out infinite 0.9s; }
+        .p6 { bottom: 28%; right:7%; background: rgba(233,98,40,0.15); color: #fdba74; animation: bob 5s ease-in-out infinite 1.5s; }
+
+        @keyframes bob {
+            0%,100% { transform: translateY(0) rotate(-1deg); }
+            50%      { transform: translateY(-16px) rotate(-1deg); }
+        }
+
+        @media (max-width: 768px) { .pill { display: none; } }
+
+        /* hero content */
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(124,58,237,0.15);
+            border: 1px solid rgba(124,58,237,0.35);
+            color: #c4b5fd; padding: 6px 18px; border-radius: 100px;
+            font-size: 0.78rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            margin-bottom: 28px;
+        }
+
+        .live-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #a78bfa;
+            animation: ping 2s ease-in-out infinite;
+        }
+
+        @keyframes ping {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.4; transform: scale(1.3); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6.5vw, 4.2rem);
+            font-weight: 900; line-height: 1.06;
+            letter-spacing: -0.04em; margin-bottom: 24px;
+        }
+
+        .grad1 {
+            background: linear-gradient(90deg, #818cf8 0%, #06b6d4 40%, #34d399 80%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200%; animation: shimmer 4s ease infinite;
+        }
+
+        @keyframes shimmer {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-sub {
+            color: var(--txt2); font-size: 1.1rem;
+            line-height: 1.8; max-width: 620px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-btns {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 10px;
+            font-weight: 700; font-size: 0.93rem;
+            text-decoration: none; transition: all 0.25s cubic-bezier(.4,0,.2,1);
+        }
+
+        .btn-grad {
+            background: linear-gradient(135deg, #7c3aed, #2563eb, #06b6d4);
+            background-size: 200%;
+            color: #fff; box-shadow: 0 4px 24px rgba(124,58,237,0.5);
+            animation: shimmer 4s ease infinite;
+        }
+
+        .btn-grad:hover { transform: translateY(-3px); box-shadow: 0 8px 36px rgba(124,58,237,0.65); }
+
+        .btn-outline {
+            border: 1.5px solid rgba(255,255,255,0.2); color: var(--txt2);
+        }
+
+        .btn-outline:hover { border-color: #06b6d4; color: #06b6d4; background: rgba(6,182,212,0.06); transform: translateY(-3px); }
+
+        /* ─── TOOLS STRIP ─── */
+        .tools {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 30px 24px;
+        }
+
+        .tools-lbl {
+            text-align: center; color: var(--txt3);
+            font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.1em;
+            margin-bottom: 18px;
+        }
+
+        .tools-row {
+            display: flex; justify-content: center;
+            flex-wrap: wrap; gap: 10px;
+            max-width: 900px; margin: 0 auto;
+        }
+
+        .t-chip {
+            display: flex; align-items: center; gap: 7px;
+            padding: 8px 16px; border-radius: 8px;
+            font-size: 0.82rem; font-weight: 700;
+            transition: all 0.2s; cursor: default;
+            border: 1px solid transparent;
+        }
+
+        .t-chip:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        .tc-docker    { background: rgba(36,150,237,0.12); border-color: rgba(36,150,237,0.3); color: #60b6f5; }
+        .tc-k8s       { background: rgba(50,108,229,0.12); border-color: rgba(50,108,229,0.3); color: #818cf8; }
+        .tc-aws       { background: rgba(255,153,0,0.12);  border-color: rgba(255,153,0,0.3);  color: #fbbf24; }
+        .tc-azure     { background: rgba(0,120,212,0.12);  border-color: rgba(0,120,212,0.3);  color: #60a5fa; }
+        .tc-tf        { background: rgba(123,66,188,0.12); border-color: rgba(123,66,188,0.3); color: #c084fc; }
+        .tc-python    { background: rgba(55,118,171,0.12); border-color: rgba(55,118,171,0.3); color: #93c5fd; }
+        .tc-ansible   { background: rgba(238,34,34,0.12);  border-color: rgba(238,34,34,0.3);  color: #f87171; }
+        .tc-gitops    { background: rgba(233,98,40,0.12);  border-color: rgba(233,98,40,0.3);  color: #fb923c; }
+        .tc-net       { background: rgba(6,182,212,0.12);  border-color: rgba(6,182,212,0.3);  color: #22d3ee; }
+
+        /* ─── FEATURES ─── */
+        .section { max-width: 1200px; margin: 0 auto; padding: 88px 24px; }
+
+        .section-head { text-align: center; margin-bottom: 56px; }
+        .section-head h2 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+        .section-head p { color: var(--txt2); font-size: 1rem; }
+
+        .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+
+        .feat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px; padding: 30px;
+            transition: all 0.3s cubic-bezier(.4,0,.2,1);
+            position: relative; overflow: hidden;
+        }
+
+        .feat::before {
+            content: '';
+            position: absolute; inset: 0; border-radius: 18px;
+            background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.02));
+            pointer-events: none;
+        }
+
+        .feat:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+        .feat-icon-wrap {
+            width: 54px; height: 54px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem; margin-bottom: 20px;
+        }
+
+        .fi-v { background: rgba(124,58,237,0.2); box-shadow: 0 0 24px rgba(124,58,237,0.3); }
+        .fi-c { background: rgba(6,182,212,0.2);  box-shadow: 0 0 24px rgba(6,182,212,0.3); }
+        .fi-g { background: rgba(16,185,129,0.2); box-shadow: 0 0 24px rgba(16,185,129,0.3); }
+
+        .feat h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+        .feat p  { color: var(--txt2); line-height: 1.75; font-size: 0.9rem; }
+        .feat a  { color: #06b6d4; font-weight: 700; text-decoration: none; }
+        .feat a:hover { text-decoration: underline; }
+
+        /* ─── STATS ─── */
+        .stats-section {
+            background: linear-gradient(135deg, #0a0318 0%, #0a1628 50%, #030b16 100%);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 60px 24px;
+            position: relative; overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute; top: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 300px;
+            background: radial-gradient(ellipse, rgba(124,58,237,0.15) 0%, transparent 70%);
+        }
+
+        .stats-row {
+            max-width: 900px; margin: 0 auto;
+            display: flex; justify-content: center; gap: 0;
+            flex-wrap: wrap; position: relative; z-index: 1;
+        }
+
+        .stat {
+            flex: 1; min-width: 180px; text-align: center;
+            padding: 24px 20px;
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .stat:last-child { border-right: none; }
+
+        .stat-n {
+            font-size: 3rem; font-weight: 900; line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .sn-purple { background: linear-gradient(135deg, #a78bfa, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sn-cyan   { background: linear-gradient(135deg, #06b6d4, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sn-green  { background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .sn-pink   { background: linear-gradient(135deg, #ec4899, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .stat-l { color: var(--txt3); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 8px; }
+
+        /* ─── CTA ─── */
+        .cta-wrap { padding: 80px 24px; text-align: center; }
+
+        .cta-inner {
+            max-width: 700px; margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px; padding: 60px 48px;
+            position: relative; overflow: hidden;
+        }
+
+        .cta-inner::before {
+            content: '';
+            position: absolute; top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 500px; height: 300px;
+            background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, rgba(6,182,212,0.1) 40%, transparent 70%);
+        }
+
+        .cta-inner::after {
+            content: '';
+            position: absolute; inset: 0; border-radius: 24px;
+            background: linear-gradient(135deg, rgba(124,58,237,0.05), transparent 50%, rgba(6,182,212,0.05));
+        }
+
+        .cta-inner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; position: relative; z-index: 1; }
+        .cta-inner p  { color: var(--txt2); margin-bottom: 30px; line-height: 1.7; position: relative; z-index: 1; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: #030508;
+            border-top: 1px solid var(--border);
+            text-align: center; padding: 24px;
+            color: var(--txt3); font-size: 0.875rem;
+        }
+
+        footer a { color: #06b6d4; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* ─── SCROLL ANIM ─── */
+        .fu { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+        .fu.vis { opacity: 1; transform: translateY(0); }
+        .fu.d1 { transition-delay: .1s; } .fu.d2 { transition-delay: .2s; } .fu.d3 { transition-delay: .3s; }
+    </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="home">Home</a></li>
-                <li><a href="about">About</a></li>
-                <li><a href="contact">Contact</a></li>
-                <li><a href="courses">Courses</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <section>
-            <h1>Learn DevOps from Basics</h1>
-            <p>The main purpose of this website is to guide people on how to learn DevOps 
-                from basics for Free. We will provide you with the best resources to learn.
-            </p>
-        </section>
+<header>
+    <nav>
+        <a href="home" class="brand">
+            <div class="brand-logo">⚡</div>
+            <span class="brand-name">DevOps<em>Hub</em></span>
+        </a>
+        <ul>
+            <li><a href="home" class="active">Home</a></li>
+            <li><a href="courses">Courses</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
 
-        <section>
-            <h2>Overview</h2>
-            <p> Zero to Hero courses on all DevOps tools and popular Cloud(AWS and Azure) platform</p>
-        </section>
+<main>
 
-        <section>
-            <h2>Courses Offered</h2>
-            <p>Please look at the <a href="courses">courses</a> section.</p>  
-        </section>
-    </main>
+<!-- HERO -->
+<section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="hero-grid"></div>
 
-    <footer>
-        <p>&copy; Abhishek.Veeramalla</p>
-    </footer>
+    <div class="pill p1"><span class="pill-dot" style="background:#2496ed"></span>🐳 Docker</div>
+    <div class="pill p2"><span class="pill-dot" style="background:#326ce5"></span>⎈ Kubernetes</div>
+    <div class="pill p3"><span class="pill-dot" style="background:#ff9900"></span>☁️ AWS</div>
+    <div class="pill p4"><span class="pill-dot" style="background:#7b42bc"></span>🏗️ Terraform</div>
+    <div class="pill p5"><span class="pill-dot" style="background:#3776ab"></span>🐍 Python</div>
+    <div class="pill p6"><span class="pill-dot" style="background:#e96228"></span>🔄 GitOps</div>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow"><span class="live-dot"></span>100% Free DevOps Education</div>
+        <h1>Master <span class="grad1">DevOps</span><br>from the Ground Up</h1>
+        <p class="hero-sub">Your one-stop destination to learn DevOps, Cloud, and modern engineering practices — completely free, from zero to hero.</p>
+        <div class="hero-btns">
+            <a href="courses" class="btn btn-grad">🚀 Explore Courses</a>
+            <a href="about"   class="btn btn-outline">About the Author</a>
+        </div>
+    </div>
+</section>
+
+<!-- TOOLS STRIP -->
+<div class="tools">
+    <div class="tools-lbl">Technologies you will master</div>
+    <div class="tools-row">
+        <div class="t-chip tc-docker">🐳 Docker</div>
+        <div class="t-chip tc-k8s">⎈ Kubernetes</div>
+        <div class="t-chip tc-aws">☁️ AWS</div>
+        <div class="t-chip tc-azure">🔷 Azure</div>
+        <div class="t-chip tc-tf">🏗️ Terraform</div>
+        <div class="t-chip tc-python">🐍 Python</div>
+        <div class="t-chip tc-ansible">🤖 Ansible</div>
+        <div class="t-chip tc-gitops">🔄 GitOps</div>
+        <div class="t-chip tc-net">🌐 Networking</div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+    <div class="section-head fu">
+        <h2>Everything you need to <span class="grad1">succeed</span></h2>
+        <p>Practical, project-based learning with real-world DevOps scenarios</p>
+    </div>
+    <div class="feat-grid">
+        <div class="feat fu d1">
+            <div class="feat-icon-wrap fi-v">🚀</div>
+            <h3>Cloud &amp; DevOps Mastery</h3>
+            <p>Go from absolute beginner to job-ready engineer with in-depth Zero to Hero courses on AWS, Azure, Docker, Kubernetes, and every major DevOps tool.</p>
+        </div>
+        <div class="feat fu d2">
+            <div class="feat-icon-wrap fi-c">📚</div>
+            <h3>Completely Free — Forever</h3>
+            <p>Every course is 100% free. Explore <a href="courses">the full library</a> — DevOps, IaC, scripting, observability, GitOps, and hands-on troubleshooting.</p>
+        </div>
+        <div class="feat fu d3">
+            <div class="feat-icon-wrap fi-g">🤝</div>
+            <h3>Community &amp; Career Support</h3>
+            <p>Join an exclusive Slack community for doubt resolution, peer learning, interview prep, and networking with thousands of DevOps engineers worldwide.</p>
+        </div>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-section">
+    <div class="stats-row">
+        <div class="stat fu">
+            <div class="stat-n sn-purple" data-target="10" data-suffix="+">0+</div>
+            <div class="stat-l">Course Playlists</div>
+        </div>
+        <div class="stat fu d1">
+            <div class="stat-n sn-cyan">100%</div>
+            <div class="stat-l">Free Content</div>
+        </div>
+        <div class="stat fu d2">
+            <div class="stat-n sn-green" data-target="9" data-suffix=" Tools">0 Tools</div>
+            <div class="stat-l">Technologies</div>
+        </div>
+        <div class="stat fu d3">
+            <div class="stat-n sn-pink">0 → ∞</div>
+            <div class="stat-l">Zero to Hero</div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+    <div class="cta-inner fu">
+        <h2>Start your <span class="grad1">DevOps journey</span> today</h2>
+        <p>Thousands of engineers have used these resources to land DevOps roles. Your path starts with a single click.</p>
+        <a href="courses" class="btn btn-grad" style="font-size:1rem; padding:15px 36px;">Browse All Courses →</a>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <p>&copy; 2024 <a href="about">Abhishek Veeramalla</a> &mdash; DevOps Learning Hub &mdash; All content is free forever.</p>
+</footer>
+
+<script>
+    const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting){ x.target.classList.add('vis'); io.unobserve(x.target); }}), {threshold:.1});
+    document.querySelectorAll('.fu').forEach(el => io.observe(el));
+
+    document.querySelectorAll('[data-target]').forEach(el => {
+        const cio = new IntersectionObserver(([e]) => {
+            if(!e.isIntersecting) return; cio.unobserve(el);
+            const t = +el.dataset.target, s = el.dataset.suffix||'';
+            let n=0; const step=t/50;
+            const tm = setInterval(() => { n=Math.min(n+step,t); el.textContent=Math.floor(n)+s; if(n>=t)clearInterval(tm); },25);
+        },{threshold:.5});
+        cio.observe(el);
+    });
+</script>
+
 </body>
 </html>
